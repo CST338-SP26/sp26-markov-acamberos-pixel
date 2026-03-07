@@ -4,6 +4,7 @@ import java.io.*;
 
 
 
+// fields
 class Markov {
 private static final String BEGINS_SENTENCE = "__$";
 private String prevWord;
@@ -12,7 +13,7 @@ private static final String PUNCTUATION_MARKS = ".!?$";
 
 
 
-
+// generic constructor that holds values
     public Markov() {
         this.words = new HashMap<>();
         this.words.put(BEGINS_SENTENCE, new ArrayList<>());
@@ -31,7 +32,7 @@ private static final String PUNCTUATION_MARKS = ".!?$";
         sentence += currWord;
         return sentence;
     }
-
+// to grab from file
     public void addFromFile(String filename)
     {
      try
@@ -48,8 +49,10 @@ private static final String PUNCTUATION_MARKS = ".!?$";
             System.out.println("Error reading file: " + e.getMessage());
         }
     }
-    public void addWord(String giveWord)
 
+
+
+    public void addWord(String giveWord)
     {
       if (endsWithPunctuation(prevWord))
         {
@@ -88,6 +91,7 @@ private static final String PUNCTUATION_MARKS = ".!?$";
     public void addLine(String line)
     {
         if (line.length() == 0) return;
+        // before i got out of bound error but adding this helped?
         String[] lineWords = line.trim().split("\\s+");  // \\s+ handles any whitespace
         for (String w : lineWords)
         {
